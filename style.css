@@ -1,0 +1,539 @@
+/*
+  style.css — Interactive Quiz Stylesheet
+  Project  : Brain Spark Quiz
+  Author   : [Your Name]
+  Date     : April 25, 2026
+  Description: Clean, modern styling with a warm editorial palette,
+               smooth transitions, and responsive layout.
+*/
+
+/* ====================================================
+   1. CSS CUSTOM PROPERTIES (Design Tokens)
+   ==================================================== */
+:root {
+  /* Colors */
+  --clr-bg:          #0f0e17;
+  --clr-surface:     #1a1833;
+  --clr-card:        #221f3b;
+  --clr-border:      #2e2b50;
+  --clr-accent:      #ff6b35;
+  --clr-accent-soft: rgba(255, 107, 53, 0.15);
+  --clr-correct:     #22c55e;
+  --clr-wrong:       #ef4444;
+  --clr-text-primary:   #f0ece8;
+  --clr-text-secondary: #9590b0;
+  --clr-text-muted:     #5a5580;
+
+  /* Typography */
+  --font-display: 'Georgia', serif;
+  --font-body:    'Trebuchet MS', 'Lucida Grande', sans-serif;
+
+  /* Spacing */
+  --space-xs:  0.4rem;
+  --space-sm:  0.8rem;
+  --space-md:  1.2rem;
+  --space-lg:  2rem;
+  --space-xl:  3rem;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Shadows */
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-btn:  0 4px 16px rgba(255, 107, 53, 0.35);
+
+  /* Transitions */
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* ====================================================
+   2. RESET & BASE
+   ==================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--clr-bg);
+  color: var(--clr-text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg) var(--space-md);
+
+  /* Subtle background texture */
+  background-image:
+    radial-gradient(ellipse at 20% 10%,  rgba(255, 107, 53, 0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%,  rgba(100, 80, 200, 0.07) 0%, transparent 50%);
+}
+
+/* Screen-reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ====================================================
+   3. APP WRAPPER
+   ==================================================== */
+.app-wrapper {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ====================================================
+   4. HEADER
+   ==================================================== */
+.quiz-header {
+  text-align: center;
+  padding: var(--space-md) 0 0;
+}
+
+.header-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: var(--space-xs);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1);   }
+  50%       { transform: scale(1.12); }
+}
+
+.quiz-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--clr-text-primary);
+}
+
+.quiz-subtitle {
+  margin-top: var(--space-xs);
+  color: var(--clr-text-secondary);
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ====================================================
+   5. SCREENS (show/hide logic via .active class)
+   ==================================================== */
+.screen {
+  display: none;
+  animation: fadeSlideIn 0.4s var(--transition-normal) both;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ====================================================
+   6. INTRO SCREEN
+   ==================================================== */
+.intro-card {
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.intro-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  margin-bottom: var(--space-md);
+  color: var(--clr-accent);
+}
+
+.intro-card p {
+  color: var(--clr-text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-lg);
+  font-size: 1rem;
+}
+
+.intro-rules {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  text-align: left;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.intro-rules li {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  color: var(--clr-text-secondary);
+}
+
+/* ====================================================
+   7. PROGRESS BAR
+   ==================================================== */
+.progress-bar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.progress-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--clr-border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--clr-accent), #ff9c6e);
+  border-radius: 100px;
+  width: 10%;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-label {
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+  white-space: nowrap;
+  min-width: 100px;
+  text-align: right;
+}
+
+/* ====================================================
+   8. QUESTION CARD
+   ==================================================== */
+.question-card {
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.question-number {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+  margin-bottom: var(--space-sm);
+  font-weight: 600;
+}
+
+.question-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  line-height: 1.55;
+  color: var(--clr-text-primary);
+  margin-bottom: var(--space-lg);
+}
+
+/* ====================================================
+   9. ANSWER OPTIONS
+   ==================================================== */
+.options-fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Each option is a <label> wrapping a hidden radio */
+.option-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.1rem;
+  cursor: pointer;
+  transition: border-color var(--transition-fast),
+              background var(--transition-fast),
+              transform var(--transition-fast);
+  position: relative;
+  font-size: 0.95rem;
+  color: var(--clr-text-secondary);
+  user-select: none;
+}
+
+.option-label:hover {
+  border-color: var(--clr-accent);
+  background: var(--clr-accent-soft);
+  color: var(--clr-text-primary);
+  transform: translateX(4px);
+}
+
+/* Hide the native radio */
+.option-label input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Custom radio circle */
+.option-marker {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--clr-text-muted);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-fast),
+              background var(--transition-fast);
+}
+
+.option-marker::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--clr-accent);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+/* Selected state */
+.option-label.selected {
+  border-color: var(--clr-accent);
+  background: var(--clr-accent-soft);
+  color: var(--clr-text-primary);
+}
+
+.option-label.selected .option-marker {
+  border-color: var(--clr-accent);
+}
+
+.option-label.selected .option-marker::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Correct answer highlight (shown after question answered) */
+.option-label.correct {
+  border-color: var(--clr-correct);
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--clr-correct);
+}
+
+.option-label.correct .option-marker {
+  border-color: var(--clr-correct);
+}
+
+/* Wrong answer highlight */
+.option-label.wrong {
+  border-color: var(--clr-wrong);
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--clr-wrong);
+}
+
+/* Disabled options after answer chosen */
+.option-label.disabled {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* ====================================================
+  10. NAV BUTTONS
+   ==================================================== */
+.nav-buttons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-md);
+}
+
+/* ====================================================
+  11. BUTTONS
+   ==================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.75rem 1.8rem;
+  transition: opacity var(--transition-fast),
+              transform var(--transition-fast),
+              box-shadow var(--transition-fast);
+  outline-offset: 3px;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--clr-accent);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Primary — orange fill */
+.btn-primary {
+  background: var(--clr-accent);
+  color: #fff;
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.88;
+  box-shadow: 0 6px 24px rgba(255, 107, 53, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Secondary — outlined */
+.btn-secondary {
+  background: transparent;
+  color: var(--clr-accent);
+  border: 1.5px solid var(--clr-accent);
+}
+
+.btn-secondary:hover {
+  background: var(--clr-accent-soft);
+  transform: translateY(-1px);
+}
+
+/* ====================================================
+  12. RESULT SCREEN
+   ==================================================== */
+.result-card {
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.result-emoji {
+  font-size: 3.5rem;
+  margin-bottom: var(--space-md);
+  display: block;
+  animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes bounceIn {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.result-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--clr-accent);
+  margin-bottom: var(--space-sm);
+}
+
+.result-message {
+  color: var(--clr-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+  font-size: 0.95rem;
+}
+
+.score-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-bottom: var(--space-xs);
+}
+
+.score-value {
+  font-size: 4rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--clr-text-primary);
+  line-height: 1;
+}
+
+.score-divider {
+  font-size: 2rem;
+  color: var(--clr-text-muted);
+}
+
+.score-total {
+  font-size: 2rem;
+  color: var(--clr-text-muted);
+}
+
+.score-caption {
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+  margin-bottom: var(--space-xl);
+}
+
+/* ====================================================
+  13. RESPONSIVE ADJUSTMENTS
+   ==================================================== */
+@media (max-width: 480px) {
+  .intro-card,
+  .question-card,
+  .result-card {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .quiz-title {
+    font-size: 1.8rem;
+  }
+
+  .nav-buttons {
+    justify-content: stretch;
+  }
+
+  .nav-buttons .btn {
+    width: 100%;
+  }
+
+  .btn-secondary {
+    width: 100%;
+  }
+}

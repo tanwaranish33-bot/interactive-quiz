@@ -1,0 +1,102 @@
+<!--
+  Project Title : Interactive Quiz Application
+  Author        : [Your Name]
+  Date          : April 25, 2026
+  Description   : A fully interactive multi-question quiz with score tracking,
+                  feedback messages, and a restart feature.
+                  Built with HTML5, CSS3, and vanilla JavaScript.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== App Wrapper ===== -->
+  <div class="app-wrapper">
+
+    <!-- ===== Header ===== -->
+    <header class="quiz-header">
+      <div class="header-icon">⚡</div>
+      <h1 class="quiz-title">Brain Spark</h1>
+      <p class="quiz-subtitle">General Knowledge Quiz</p>
+    </header>
+
+    <!-- ===== Introduction Screen (shown before quiz starts) ===== -->
+    <section id="intro-screen" class="screen active" aria-label="Introduction">
+      <div class="intro-card">
+        <h2>Welcome, Explorer!</h2>
+        <p>
+          Test your general knowledge across science, history, geography, and more.
+          This quiz contains <strong>10 questions</strong>. Read each question carefully
+          and select the best answer. Your score will be shown at the end.
+        </p>
+        <ul class="intro-rules">
+          <li>📌 One question at a time</li>
+          <li>✅ Select an answer before proceeding</li>
+          <li>🏆 Score is calculated at the end</li>
+          <li>🔄 You can restart and try again</li>
+        </ul>
+        <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+      </div>
+    </section>
+
+    <!-- ===== Quiz Screen ===== -->
+    <section id="quiz-screen" class="screen" aria-label="Quiz">
+      <!-- Progress Bar -->
+      <div class="progress-bar-wrapper" aria-label="Quiz progress">
+        <div class="progress-bar-track">
+          <div id="progress-bar" class="progress-bar-fill" role="progressbar"
+               aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <span id="progress-label" class="progress-label">Question 1 of 10</span>
+      </div>
+
+      <!-- Question Card -->
+      <article class="question-card" id="question-card">
+        <p id="question-number" class="question-number">Q1</p>
+        <h2 id="question-text" class="question-text">Question goes here</h2>
+
+        <!-- Answer Options -->
+        <fieldset id="options-fieldset" class="options-fieldset">
+          <legend class="sr-only">Select an answer</legend>
+          <!-- Options are injected dynamically by script.js -->
+        </fieldset>
+      </article>
+
+      <!-- Navigation Buttons -->
+      <div class="nav-buttons">
+        <button id="next-btn" class="btn btn-primary" disabled>Next →</button>
+      </div>
+    </section>
+
+    <!-- ===== Result Screen ===== -->
+    <section id="result-screen" class="screen" aria-label="Results">
+      <div class="result-card">
+        <div id="result-emoji" class="result-emoji" aria-hidden="true">🏆</div>
+        <h2 id="result-title" class="result-title">Excellent!</h2>
+        <p id="result-message" class="result-message">You did great!</p>
+
+        <!-- Score Display -->
+        <div class="score-display" aria-live="polite">
+          <span id="score-value" class="score-value">0</span>
+          <span class="score-divider">/</span>
+          <span id="score-total" class="score-total">10</span>
+        </div>
+        <p class="score-caption">Correct Answers</p>
+
+        <!-- Restart Button (Task 6 Bonus) -->
+        <button id="restart-btn" class="btn btn-secondary">🔄 Restart Quiz</button>
+      </div>
+    </section>
+
+  </div><!-- /.app-wrapper -->
+
+  <!-- Link JavaScript (defer keeps it non-blocking) -->
+  <script src="script.js" defer></script>
+</body>
+</html>
